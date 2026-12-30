@@ -105,8 +105,9 @@ int main(int argc, char **argv) {
 	// should this be in multiple lines at this point?
 	printf("\nThe date provided is not a production date for the disc drive.\nWii disc drives have different revisions, and they all have different drive\ndates in their drive firmware for each revision.\nSwapping the disc drive does affect this date if the drive you swap\nit with is not the same revision.\n\nPlease ideally report any unknown drive revisions on the GitHub issues page.\n\n");
 
-	if (strncmp(drive_revision, "D4v2", 5) == 0) {
-		printf("You appear to have a D4v2 disc drive. These are in demand currently by Wiivolution. Please report this to us at %s if you would like to help us investigate the matters on these!", REPO_ISSUES_LINK);
+	//if (1 && strncmp(model_number, "RVL-001", 7) == 0) { comment for testing when I'm not on a d4v2 wii
+	if (strncmp(drive_revision, "D4v2", 5) == 0 && strncmp(model_number, "RVL-001", 7) == 0) {
+		printf("You appear to have a D4v2 disc drive on a non-family edition Wii.\nThese are in demand currently by Wiivolution. Please report this to\nus at %s if you would\nlike to help us investigate the matters on these!", REPO_ISSUES_LINK);
 	}
 	
 	while(1) {
